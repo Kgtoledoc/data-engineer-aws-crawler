@@ -1,0 +1,55 @@
+*.swp
+package-lock.json
+__pycache__
+.pytest_cache
+.venv
+*.egg-info
+
+# CDK asset staging directory
+.cdk.staging
+cdk.out
+
+# IDE
+.idea
+.vscode
+*.iml
+
+# Python
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git
+.mypy_cache
+.dmypy.json
+dmypy.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test outputs
+response.json
+/tmp/lambda-response.json
+template.yaml
+.env
+
+# AWS credentials
+credentials.json
+prueba.txt
+DEPLOYMENT_GUIDE.md
+DATAZONE_SETUP.md
+SETUP_PROFILE.sh
+setup-profile.sh
+test_data_pipeline_stack.py
+venv/

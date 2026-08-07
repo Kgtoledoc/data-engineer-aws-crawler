@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 700" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#37474F"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1240" height="700" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="60" y="45" font-size="26" font-weight="700" fill="#16191F">AWS CDK Serverless Data Pipeline</text>
+  <text x="60" y="70" font-size="14" fill="#5C6773">mps-group &#8212; Lambda &#8594; S3 &#8594; Glue &#8594; Athena, governed by Lake Formation</text>
+
+  <!-- Legend -->
+  <g font-size="12" fill="#37474F">
+    <rect x="800" y="30" width="14" height="14" rx="3" fill="#FFE8CC" stroke="#E8890C"/>
+    <text x="820" y="41">Compute</text>
+    <rect x="900" y="30" width="14" height="14" rx="3" fill="#DFF3DE" stroke="#3E9B4F"/>
+    <text x="920" y="41">Storage</text>
+    <rect x="990" y="30" width="14" height="14" rx="3" fill="#EDE3FB" stroke="#8C4FFF"/>
+    <text x="1010" y="41">Analytics</text>
+    <rect x="1090" y="30" width="14" height="14" rx="3" fill="#FBE4E7" stroke="#DD344C"/>
+    <text x="1110" y="41">Governance</text>
+  </g>
+
+  <!-- ===== Row 1 ===== -->
+  <!-- EventBridge -->
+  <rect x="60" y="140" width="250" height="80" rx="10" fill="#FFE8CC" stroke="#E8890C" stroke-width="1.5"/>
+  <text x="185" y="173" text-anchor="middle" font-size="14" font-weight="600" fill="#7A4E00">Amazon EventBridge</text>
+  <text x="185" y="193" text-anchor="middle" font-size="12" fill="#8A5A00">Rule: rate(6 hours)</text>
+
+  <!-- Lambda -->
+  <rect x="350" y="140" width="250" height="80" rx="10" fill="#FFE8CC" stroke="#E8890C" stroke-width="1.5"/>
+  <text x="475" y="173" text-anchor="middle" font-size="14" font-weight="600" fill="#7A4E00">AWS Lambda</text>
+  <text x="475" y="193" text-anchor="middle" font-size="12" fill="#8A5A00">data_extractor.py</text>
+
+  <!-- S3 Data Lake -->
+  <rect x="640" y="140" width="250" height="80" rx="10" fill="#DFF3DE" stroke="#3E9B4F" stroke-width="1.5"/>
+  <text x="765" y="173" text-anchor="middle" font-size="14" font-weight="600" fill="#215B2C">Amazon S3 &#8212; Data Lake</text>
+  <text x="765" y="193" text-anchor="middle" font-size="12" fill="#2B7A3B">raw-data/YYYY/MM/DD/</text>
+
+  <!-- Glue Crawler -->
+  <rect x="930" y="140" width="250" height="80" rx="10" fill="#EDE3FB" stroke="#8C4FFF" stroke-width="1.5"/>
+  <text x="1055" y="173" text-anchor="middle" font-size="14" font-weight="600" fill="#4A148C">AWS Glue Crawler</text>
+  <text x="1055" y="193" text-anchor="middle" font-size="12" fill="#5E2A9E">scheduled every 6h</text>
+
+  <!-- ===== Row 2 ===== -->
+  <!-- Public API (external) -->
+  <rect x="60" y="400" width="250" height="80" rx="10" fill="#F5F5F5" stroke="#9E9E9E" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="185" y="433" text-anchor="middle" font-size="14" font-weight="600" fill="#424242">Public API (Internet)</text>
+  <text x="185" y="453" text-anchor="middle" font-size="12" fill="#5F5F5F">JSONPlaceholder</text>
+
+  <!-- S3 Results -->
+  <rect x="350" y="400" width="250" height="80" rx="10" fill="#DFF3DE" stroke="#3E9B4F" stroke-width="1.5"/>
+  <text x="475" y="433" text-anchor="middle" font-size="14" font-weight="600" fill="#215B2C">Amazon S3 &#8212; Results</text>
+  <text x="475" y="453" text-anchor="middle" font-size="12" fill="#2B7A3B">Athena query output</text>
+
+  <!-- Athena -->
+  <rect x="640" y="400" width="250" height="80" rx="10" fill="#EDE3FB" stroke="#8C4FFF" stroke-width="1.5"/>
+  <text x="765" y="433" text-anchor="middle" font-size="14" font-weight="600" fill="#4A148C">Amazon Athena</text>
+  <text x="765" y="453" text-anchor="middle" font-size="12" fill="#5E2A9E">data-analytics-workgroup</text>
+
+  <!-- Glue Catalog -->
+  <rect x="930" y="400" width="250" height="80" rx="10" fill="#EDE3FB" stroke="#8C4FFF" stroke-width="1.5"/>
+  <text x="1055" y="433" text-anchor="middle" font-size="14" font-weight="600" fill="#4A148C">AWS Glue Data Catalog</text>
+  <text x="1055" y="453" text-anchor="middle" font-size="12" fill="#5E2A9E">data_catalog_db</text>
+
+  <!-- ===== Lake Formation band ===== -->
+  <rect x="40" y="540" width="1160" height="90" rx="14" fill="#FBE4E7" stroke="#DD344C" stroke-width="1.5" stroke-dasharray="8,5"/>
+  <text x="620" y="573" text-anchor="middle" font-size="15" font-weight="700" fill="#7A1F2B">AWS Lake Formation &#8212; Centralized Permissions</text>
+  <text x="620" y="595" text-anchor="middle" font-size="12.5" fill="#8E2B39">Lambda role: DESCRIBE &#160;&#183;&#160; Crawler role: CREATE_TABLE, ALTER, DESCRIBE &#160;&#183;&#160; Athena users: SELECT</text>
+  <text x="620" y="614" text-anchor="middle" font-size="11.5" fill="#8E2B39" font-style="italic">Registers the Data Lake bucket and enforces fine-grained, table-level access control</text>
+
+  <!-- ===== Arrows Row 1 (left to right) ===== -->
+  <line x1="312" y1="180" x2="348" y2="180" stroke="#37474F" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="330" y="167" text-anchor="middle" font-size="10.5" fill="#37474F">triggers</text>
+
+  <line x1="602" y1="180" x2="638" y2="180" stroke="#37474F" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="620" y="167" text-anchor="middle" font-size="10.5" fill="#37474F">PutObject</text>
+
+  <line x1="892" y1="180" x2="928" y2="180" stroke="#37474F" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="910" y="167" text-anchor="middle" font-size="10.5" fill="#37474F">scans</text>
+
+  <!-- Vertical: Glue Crawler -> Glue Catalog -->
+  <line x1="1055" y1="222" x2="1055" y2="398" stroke="#37474F" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1160" y="315" text-anchor="middle" font-size="10.5" fill="#37474F">creates /</text>
+  <text x="1160" y="328" text-anchor="middle" font-size="10.5" fill="#37474F">updates tables</text>
+
+  <!-- ===== Arrows Row 2 (right to left) ===== -->
+  <line x1="928" y1="440" x2="892" y2="440" stroke="#37474F" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="910" y="427" text-anchor="middle" font-size="10.5" fill="#37474F">metadata</text>
+
+  <line x1="638" y1="440" x2="602" y2="440" stroke="#37474F" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="620" y="427" text-anchor="middle" font-size="10.5" fill="#37474F">query results</text>
+
+  <!-- Branch: Lambda -> Public API -->
+  <polyline points="475,222 475,310 185,310 185,398" fill="none" stroke="#37474F" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <text x="330" y="300" text-anchor="middle" font-size="10.5" fill="#37474F">HTTPS GET &#8594; JSON response</text>
+
+  <!-- ===== Lake Formation governance stubs ===== -->
+  <line x1="765" y1="482" x2="765" y2="538" stroke="#DD344C" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <line x1="1055" y1="482" x2="1055" y2="538" stroke="#DD344C" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+</svg>

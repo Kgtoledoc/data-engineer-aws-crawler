@@ -6,40 +6,7 @@ This project implements a complete serverless data pipeline using AWS CDK with P
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                          AWS Cloud                              │
-│                                                                 │
-│  ┌──────────┐     ┌──────────────┐     ┌─────────────────┐   │
-│  │          │     │              │     │                 │   │
-│  │  Lambda  │────▶│   S3 Bucket  │────▶│  Glue Crawler  │   │
-│  │          │     │  (Data Lake) │     │                 │   │
-│  └──────────┘     └──────────────┘     └────────┬────────┘   │
-│       │                                          │            │
-│       │ API Call                                 │            │
-│       │                                          ▼            │
-│  ┌────▼─────┐                             ┌──────────────┐   │
-│  │          │                             │              │   │
-│  │   API    │                             │ Glue Catalog │   │
-│  │          │                             │  (Database)  │   │
-│  └──────────┘                             └──────┬───────┘   │
-│                                                   │            │
-│  ┌──────────────┐                               │            │
-│  │              │                               │            │
-│  │    Athena    │◀──────────────────────────────┘            │
-│  │              │                                             │
-│  └──────────────┘                                             │
-│         │                                                     │
-│         │ Query Results                                      │
-│         ▼                                                     │
-│  ┌──────────────┐                                             │
-│  │   S3 Bucket  │                                             │
-│  │   (Results)  │                                             │
-│  └──────────────┘                                             │
-│                                                                 │
-│  Lake Formation manages permissions across all resources      │
-└─────────────────────────────────────────────────────────────────┘
-```
+![Architecture Diagram](architecture/architecture.svg)
 
 ## Components
 
